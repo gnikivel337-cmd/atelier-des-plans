@@ -408,6 +408,36 @@ function files(){if(pj){const n=floors.flat().filter(p=>p.mj||p.k=='Trappe secr�
 $('cell').oninput=draw;
 function gridPat(){const c=+$('cell').value||40,P=(w,h,d)=>`<pattern id="g" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><path d="${d}" fill="none" stroke="var(--ink)" stroke-opacity="${(+$('gop').value||22)/100}"/></pattern>`;if(gridType!=1)return P(c,c,`M${c} 0H0V${c}`);const a=c/Math.sqrt(3);return P(3*a,c,`M0 ${c/2}L${a/2} 0H${1.5*a}L${2*a} ${c/2}L${1.5*a} ${c}H${a/2}ZM${2*a} ${c/2}H${3*a}`)}
 let MY=[];try{MY=JSON.parse(localStorage.getItem('atelier-decors'))||[]}catch(e){}
+const BUILTIN=[
+['Table ronde','Mobilier','<circle cx="50" cy="50" r="32"/><path d="M25 25L75 75M75 25L25 75"/>'],
+['Table rectangulaire','Mobilier','<rect x="12" y="25" width="76" height="50" rx="3"/><path d="M20 33H80M20 67H80"/>'],
+['Banc','Mobilier','<rect x="8" y="30" width="84" height="40" rx="3"/><path d="M18 30V70M82 30V70"/>'],
+['Tabouret','Mobilier','<circle cx="50" cy="50" r="25"/><path d="M30 30L70 70M70 30L30 70"/>'],
+['Armoire','Mobilier','<rect x="20" y="8" width="60" height="84"/><path d="M50 8V92M43 48h3M54 48h3"/>'],
+['Coffre','Mobilier','<rect x="12" y="25" width="76" height="55" rx="5"/><path d="M12 43H88M50 43V80M45 52h10"/>'],
+['Lit simple','Mobilier','<rect x="12" y="8" width="76" height="84" rx="5"/><path d="M12 30H88M12 38H88"/><rect x="18" y="13" width="28" height="14" rx="5"/><rect x="54" y="13" width="28" height="14" rx="5"/>'],
+['Lit double','Mobilier','<rect x="8" y="8" width="84" height="84" rx="5"/><path d="M8 34H92M8 42H92M50 8V34"/><rect x="14" y="13" width="30" height="16" rx="5"/><rect x="56" y="13" width="30" height="16" rx="5"/>'],
+['Étagère','Mobilier','<rect x="15" y="8" width="70" height="84"/><path d="M15 35H85M15 62H85M30 8V35M65 35V62M45 62V92"/>'],
+['Cruche','Cuisine','<path d="M42 15Q30 24 34 38Q15 48 22 75Q28 92 50 90Q78 90 78 70Q78 48 61 38Q65 24 53 15Z"/><path d="M40 15H55M34 43Q50 52 66 43"/>'],
+['Assiette','Cuisine','<circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="28"/>'],
+['Bol','Cuisine','<path d="M12 38Q50 48 88 38Q84 82 50 86Q16 82 12 38Z"/><path d="M18 39Q50 48 82 39"/>'],
+['Panier','Cuisine','<path d="M15 38H85L78 88H22Z"/><path d="M25 38Q25 5 50 5Q75 5 75 38M30 42V82M45 42V85M60 42V85M75 42V82"/>'],
+['Chaise','Mobilier','<rect x="22" y="10" width="56" height="30" rx="4"/><rect x="22" y="42" width="56" height="35" rx="4"/><path d="M28 77V94M72 77V94"/>'],
+['Fauteuil','Mobilier','<rect x="12" y="10" width="76" height="80" rx="16"/><rect x="24" y="30" width="52" height="42" rx="8"/><path d="M12 28H24M76 28H88"/>'],
+['Cheminée','Architecture','<rect x="12" y="12" width="76" height="76"/><rect x="28" y="42" width="44" height="46"/><path d="M50 75Q30 58 50 48Q70 60 50 75Z"/>'],
+['Pilier','Architecture','<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="25"/><path d="M30 30L70 70M70 30L30 70"/>'],
+['Puits','Extérieur','<circle cx="50" cy="55" r="35"/><circle cx="50" cy="55" r="23"/><path d="M20 25V8H80V25M50 8V30"/>'],
+['Arbre','Extérieur','<circle cx="50" cy="50" r="35"/><path d="M50 15V85M15 50H85M25 25L75 75M75 25L25 75"/>'],
+['Brouette','Atelier','<path d="M12 25H75L65 65H25Z"/><circle cx="78" cy="76" r="10"/><path d="M12 25L4 10M65 65L90 86"/>'],
+['Enclume','Atelier','<path d="M12 35L28 25H72L88 35L72 45H60L65 70H75V85H25V70H35L40 45H28Z"/>'],
+['Établi','Atelier','<rect x="8" y="18" width="84" height="25"/><path d="M18 43V90M82 43V90M8 52H92M40 18V43M60 18V43"/>'],
+['Tonneau','Stockage','<path d="M25 10Q5 50 25 90H75Q95 50 75 10Z"/><path d="M18 28Q50 40 82 28M13 50H87M18 72Q50 60 82 72"/>'],
+['Sac','Stockage','<path d="M30 18Q50 28 70 18L85 82Q50 98 15 82Z"/><path d="M30 18Q50 5 70 18M22 48Q50 60 78 48"/>'],
+['Lampe à huile','Éclairage','<path d="M30 40Q50 30 70 40L62 75H38Z"/><path d="M50 30V18Q65 5 50 5Q35 5 50 18M35 78H65"/>'],
+['Chandelier','Éclairage','<circle cx="50" cy="65" r="20"/><path d="M50 45V20M25 45V20M75 45V20M50 20Q42 10 50 3Q58 10 50 20M25 20Q17 10 25 3Q33 10 25 20M75 20Q67 10 75 3Q83 10 75 20"/>']
+];
+for(const [name,category,shape] of BUILTIN){if(!MY.some(a=>a.name===name)){const src='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+shape+'</g></svg>';MY.push({name,category,type:'svg',src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src),w:80,h:80,builtin:true})}}
+try{localStorage.setItem('atelier-decors',JSON.stringify(MY))}catch(e){}
 const saveMine=()=>{try{localStorage.setItem('atelier-decors',JSON.stringify(MY))}catch(e){say('Mémoire du navigateur pleine : enregistre ton plan.')}};
 const okSrc=v=>typeof v=='string'&&(v.startsWith('data:image/png;base64,')||v.startsWith('data:image/svg+xml,' )||v.startsWith('data:image/svg+xml;charset=utf-8,'));
 function imgSvg(p,i){return okSrc(p.src)?`<g data-t="${i}" transform="translate(${p.x} ${p.y}) rotate(${p.a})"><image href="${p.src}" x="${-p.w/2}" y="${-p.h/2}" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/></g>`:''}
