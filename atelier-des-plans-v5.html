@@ -130,8 +130,7 @@ const ART={
 'Sacs':(w,h)=>[[-.4,-.3],[.4,-.15],[-.05,.4]].map(([x,y])=>oval(x*w,y*h,w*.52,h*.48)+ink(`M${x*w-5} ${y*h-5}l5 5l5 -5m-5 5v7`,THIN)).join(''),
 'Puits':(w,h)=>{let d='';for(let i=0;i<10;i++){const a=i*Math.PI/5;d+=`M${w*.65*Math.cos(a)} ${h*.65*Math.sin(a)}L${w*Math.cos(a)} ${h*Math.sin(a)}`}return oval(0,0,w,h)+ink(d)+oval(0,0,w*.65,h*.65,SOLID)+box_(-w*1.15,-3,w*2.3,6,2)},
 'Arbre':(w,h)=>{let d='';for(let i=0;i<=12;i++){const a=i*Math.PI/6,m=a-Math.PI/12,x=w*.85*Math.cos(a),y=h*.85*Math.sin(a);d+=i?`Q${w*1.12*Math.cos(m)} ${h*1.12*Math.sin(m)} ${x} ${y}`:`M${x} ${y}`}return oval(5,6,w*.85,h*.85,WASH+' stroke="none"')+ink(d+'z')+ink(`M0 0L${-w*.45} ${-h*.3}M0 0L${w*.4} ${-h*.4}M0 0L${w*.1} ${h*.5}`,THIN)+oval(0,0,w*.12,h*.12,SOLID)},
-'Cochon':(w,h)=>oval(-w*.1,0,w*.65,h*.8)+oval(w*.6,0,w*.3,h*.5)+oval(w*.9,0,w*.1,h*.25,WASH)+ink(`M${w*.5} ${-h*.45}l${w*.05} ${-h*.4}l${w*.2} ${h*.35}M${w*.5} ${h*.45}l${w*.05} ${h*.4}l${w*.2} ${-h*.35}M${-w*.75} 0q${-w*.3} ${-h*.5} ${-w*.1} ${-h*.5}t${-w*.1} ${h*.5}`,'fill="none"')
-
+'Cochon':(w,h)=>oval(-w*.1,0,w*.65,h*.8)+oval(w*.6,0,w*.3,h*.5)+oval(w*.9,0,w*.1,h*.25,WASH)+ink(`M${w*.5} ${-h*.45}l${w*.05} ${-h*.4}l${w*.2} ${h*.35}M${w*.5} ${h*.45}l${w*.05} ${h*.4}l${w*.2} ${-h*.35}M${-w*.75} 0q${-w*.3} ${-h*.5} ${-w*.1} ${-h*.5}t${-w*.1} ${h*.5}`,'fill="none"'),
 'Lit double':(w,h,W,H)=>shade(w,h)+box_(-w,-h,W,H,3)+box_(-w,-h,W,H*.08,1,SOLID)+box_(-w*.88,-h+H*.12,W*.38,H*.18,6)+box_(w*.5,-h+H*.12,W*.38,H*.18,6)+box_(-w+3,-h+H*.34,W-6,H*.63,4,WASH)+ink(`M0 ${-h+H*.35}V${h-H*.03}`,THIN),
 'Paillasse':(w,h,W,H)=>shade(w,h)+box_(-w,-h,W,H,5)+ink(`M${-w+4} ${-h+5}Q0 ${-h-3} ${w-4} ${-h+5}M${-w+4} ${h-5}Q0 ${h+3} ${w-4} ${h-5}`,THIN)+grain(w*.8,h*.8,5),
 'Tabouret':(w,h)=>oval(2,3,w,h,WASH+' stroke="none"')+oval(0,0,w,h)+oval(0,0,w*.7,h*.7,THIN)+ink(`M${-w*.7} ${-h*.7}L${w*.7} ${h*.7}M${w*.7} ${-h*.7}L${-w*.7} ${h*.7}`,THIN),
