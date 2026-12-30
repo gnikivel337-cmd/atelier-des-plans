@@ -47,6 +47,8 @@ nav{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--panel);bord
 <button id="fin" hidden onclick="close_()" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 100px);left:50%;transform:translateX(-50%);z-index:6;border:2px solid var(--sel);font-weight:700">✓ Terminer le tracé</button>
 <button id="pjb" hidden onclick="pj=false;draw()" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 60px);left:50%;transform:translateX(-50%);z-index:9;border:2px solid #a3261f;font-weight:700">Mode PJ : consultation seule. Cliquer pour revenir au MJ</button>
 <script>
+window.addEventListener('error',e=>{let b=document.getElementById('fatal');if(!b){b=document.createElement('div');b.id='fatal';b.style.cssText='position:fixed;inset:0 0 auto 0;z-index:99999;background:#8b0000;color:white;padding:14px;font:14px monospace;white-space:pre-wrap';document.body.appendChild(b)}b.textContent='ERREUR AU LANCEMENT : '+(e.message||'erreur inconnue')+'\\nLigne : '+(e.lineno||'?')+'\\nMerci de me transmettre ce message.'});
+window.addEventListener('unhandledrejection',e=>{let b=document.getElementById('fatal');if(!b){b=document.createElement('div');b.id='fatal';b.style.cssText='position:fixed;inset:0 0 auto 0;z-index:99999;background:#8b0000;color:white;padding:14px;font:14px monospace;white-space:pre-wrap';document.body.appendChild(b)}b.textContent='ERREUR AU LANCEMENT : '+String(e.reason)+'\\nMerci de me transmettre ce message.'});
 const G=40,$=id=>document.getElementById(id),S=$('s'),KEY='atelier-plans';
 const reg=(n,r=0)=>Array.from({length:n},(_,i)=>{const a=r+i*2*Math.PI/n;return[Math.cos(a)/2,Math.sin(a)/2]});
 const box=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
